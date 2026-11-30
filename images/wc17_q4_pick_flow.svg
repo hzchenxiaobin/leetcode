@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="'Comic Sans MS', 'Segoe UI', 'Kaiti SC', 楷体, cursive">
+  <defs>
+    <filter id="rough2">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.5"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#446688"/>
+    </marker>
+    <marker id="arrg" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <rect width="600" height="400" fill="#fafafa"/>
+
+  <text x="300" y="26" text-anchor="middle" font-size="15" fill="#444" font-weight="bold" filter="url(#rough2)">pick() 流程：一个随机数 t 串起「选矩形 → 定点」</text>
+  <text x="300" y="45" text-anchor="middle" font-size="10.5" fill="#888" filter="url(#rough2)">构造期 O(n) 备好 pre[] 与 total，此后每次 pick 仅 O(log n)</text>
+
+  <!-- 右上：构造期说明 -->
+  <rect x="330" y="64" width="248" height="58" fill="#e8f0fe" stroke="#446688" stroke-width="1.5" rx="10" filter="url(#rough2)"/>
+  <text x="344" y="84" font-size="11" fill="#33506e" font-weight="bold" filter="url(#rough2)">构造期（一次）</text>
+  <text x="344" y="101" font-size="10" fill="#44586e" filter="url(#rough2)">cnt_i = (Δx+1)(Δy+1)；pre 严格递增；</text>
+  <text x="344" y="116" font-size="10" fill="#44586e" filter="url(#rough2)">total = pre[n−1]，用 long long 防溢出</text>
+
+  <!-- 主流程 -->
+  <rect x="52" y="72" width="248" height="42" fill="#e8f0fe" stroke="#446688" stroke-width="1.8" rx="8" filter="url(#rough2)"/>
+  <text x="176" y="90" text-anchor="middle" font-size="11" fill="#33506e" font-weight="bold" filter="url(#rough2)">① 均匀随机整数 t ∈ [1, total]</text>
+  <text x="176" y="106" text-anchor="middle" font-size="9.5" fill="#44586e" filter="url(#rough2)">uniform_int_distribution / randint，无模偏差</text>
+  <path d="M 176 114 L 176 130" stroke="#446688" stroke-width="2" marker-end="url(#arr)" fill="none" filter="url(#rough2)"/>
+
+  <rect x="52" y="134" width="248" height="42" fill="#fff8e1" stroke="#d6a040" stroke-width="1.8" rx="8" filter="url(#rough2)"/>
+  <text x="176" y="152" text-anchor="middle" font-size="11" fill="#8a6a20" font-weight="bold" filter="url(#rough2)">② 二分：找首个 pre[i] ≥ t</text>
+  <text x="176" y="168" text-anchor="middle" font-size="9.5" fill="#6b5a33" filter="url(#rough2)">lower_bound / bisect_left，t 落入第 i 段</text>
+  <path d="M 176 176 L 176 192" stroke="#446688" stroke-width="2" marker-end="url(#arr)" fill="none" filter="url(#rough2)"/>
+
+  <rect x="52" y="196" width="248" height="42" fill="#fff8e1" stroke="#d6a040" stroke-width="1.8" rx="8" filter="url(#rough2)"/>
+  <text x="176" y="214" text-anchor="middle" font-size="11" fill="#8a6a20" font-weight="bold" filter="url(#rough2)">③ 段内序号 k = t − pre[i−1] − 1</text>
+  <text x="176" y="230" text-anchor="middle" font-size="9.5" fill="#6b5a33" filter="url(#rough2)">k ∈ [0, cnt_i)，1 基转 0 基别忘 −1</text>
+  <path d="M 176 238 L 176 254" stroke="#446688" stroke-width="2" marker-end="url(#arr)" fill="none" filter="url(#rough2)"/>
+
+  <rect x="52" y="258" width="248" height="52" fill="#fff8e1" stroke="#d6a040" stroke-width="1.8" rx="8" filter="url(#rough2)"/>
+  <text x="176" y="277" text-anchor="middle" font-size="11" fill="#8a6a20" font-weight="bold" filter="url(#rough2)">④ 行主序展开（divmod 双射）</text>
+  <text x="176" y="293" text-anchor="middle" font-size="9.5" fill="#6b5a33" filter="url(#rough2)">w = x_i − a_i + 1；</text>
+  <text x="176" y="306" text-anchor="middle" font-size="9.5" fill="#6b5a33" filter="url(#rough2)">u = a_i + k mod w，v = b_i + k div w</text>
+  <path d="M 176 310 L 176 326" stroke="#446688" stroke-width="2" marker-end="url(#arr)" fill="none" filter="url(#rough2)"/>
+
+  <rect x="52" y="330" width="248" height="42" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.8" rx="8" filter="url(#rough2)"/>
+  <text x="176" y="348" text-anchor="middle" font-size="11" fill="#3a5a30" font-weight="bold" filter="url(#rough2)">⑤ 返回 [u, v]，概率 1/total</text>
+  <text x="176" y="364" text-anchor="middle" font-size="9.5" fill="#44583c" filter="url(#rough2)">点合法（在矩形 i 内，含边界）</text>
+
+  <!-- 右侧警示 -->
+  <rect x="330" y="140" width="248" height="62" fill="#fce4ec" stroke="#b85450" stroke-width="1.5" rx="10" filter="url(#rough2)"/>
+  <text x="344" y="160" font-size="11" fill="#8a3a34" font-weight="bold" filter="url(#rough2)">⚠️ 别写 rand() % total</text>
+  <text x="344" y="177" font-size="10" fill="#7a4a44" filter="url(#rough2)">RAND_MAX+1 不整除 total 时有余数偏置，</text>
+  <text x="344" y="192" font-size="10" fill="#7a4a44" filter="url(#rough2)">判题按频率统计检验，用无偏整数分布</text>
+
+  <!-- 右侧二分说明 -->
+  <rect x="330" y="218" width="248" height="66" fill="#f5f0fa" stroke="#7a5a9a" stroke-width="1.5" rx="10" filter="url(#rough2)"/>
+  <text x="344" y="238" font-size="11" fill="#5a467a" font-weight="bold" filter="url(#rough2)">二分为什么合法</text>
+  <text x="344" y="255" font-size="10" fill="#5f4f76" filter="url(#rough2)">cnt_i ≥ 1 ⇒ pre 严格递增；</text>
+  <text x="344" y="271" font-size="10" fill="#5f4f76" filter="url(#rough2)">段 = [pre[i−1]+1, pre[i]] 左闭右闭</text>
+
+  <rect x="330" y="300" width="248" height="66" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.5" rx="10" filter="url(#rough2)"/>
+  <text x="344" y="320" font-size="11" fill="#3a5a30" font-weight="bold" filter="url(#rough2)">复杂度</text>
+  <text x="344" y="337" font-size="10" fill="#44583c" filter="url(#rough2)">构造 O(n)；每次 pick O(log n)，</text>
+  <text x="344" y="353" font-size="10" fill="#44583c" filter="url(#rough2)">10⁴ 次调用约 7×10⁴ 步基本操作</text>
+
+  <text x="300" y="388" text-anchor="middle" font-size="9.5" fill="#999" filter="url(#rough2)">一次随机数决定矩形与坐标：t →（二分）i →（divmod）(u, v)</text>
+</svg>
