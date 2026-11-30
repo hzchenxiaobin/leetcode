@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="420" viewBox="0 0 660 420" font-family="'Comic Sans MS','Marker Felt','Segoe UI','Kaiti SC',楷体,cursive">
+  <defs>
+    <filter id="rough2" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="41" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#446688" stroke-width="1.6" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="660" height="420" fill="#fafafa"/>
+
+  <text x="330" y="26" text-anchor="middle" font-size="19" font-weight="bold" fill="#2b2b2b" filter="url(#rough2)">双向 DP + 枚举峰顶拼接</text>
+  <path d="M 130 38 Q 330 46 530 38" stroke="#2b2b2b" stroke-width="1.4" fill="none" filter="url(#rough2)"/>
+
+  <g filter="url(#rough2)">
+    <rect x="20" y="56" width="240" height="34" rx="8" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.8"/>
+    <text x="140" y="78" text-anchor="middle" font-size="12.5" fill="#2e5a24">dpInc[i][v]：左坡（0…i 严格递增）</text>
+    <rect x="400" y="56" width="240" height="34" rx="8" fill="#fff8e1" stroke="#d6a040" stroke-width="1.8"/>
+    <text x="520" y="78" text-anchor="middle" font-size="12.5" fill="#8a6415">dpDec[i][v]：右坡（i…n−1 严格递减）</text>
+    <path d="M 262 73 L 396 73" stroke="#446688" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+    <text x="330" y="64" text-anchor="middle" font-size="11" fill="#7a8899">在峰顶 p 相遇</text>
+  </g>
+
+  <g filter="url(#rough2)">
+    <text x="46" y="120" font-size="11.5" fill="#7a8899">v（终值）</text>
+    <text x="46" y="142" font-size="11" fill="#7a8899">↑</text>
+    <rect x="80" y="106" width="34" height="22" rx="3" fill="#fafafa" stroke="#c8d4e0" stroke-width="1"/>
+    <rect x="118" y="106" width="34" height="22" rx="3" fill="#fafafa" stroke="#c8d4e0" stroke-width="1"/>
+    <rect x="156" y="106" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="194" y="106" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="232" y="106" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="80" y="132" width="34" height="22" rx="3" fill="#fafafa" stroke="#c8d4e0" stroke-width="1"/>
+    <rect x="118" y="132" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="156" y="132" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="194" y="132" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="232" y="132" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="80" y="158" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="118" y="158" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="156" y="158" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="194" y="158" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <rect x="232" y="158" width="34" height="22" rx="3" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.6"/>
+    <text x="90" y="121" text-anchor="middle" font-size="10" fill="#7a8899">…</text>
+    <text x="128" y="121" text-anchor="middle" font-size="10" fill="#7a8899">…</text>
+    <text x="90" y="147" text-anchor="middle" font-size="10" fill="#7a8899">…</text>
+    <text x="173" y="121" text-anchor="middle" font-size="10.5" fill="#2e5a24">✓</text>
+    <text x="211" y="147" text-anchor="middle" font-size="10.5" fill="#2e5a24">✓</text>
+    <text x="249" y="173" text-anchor="middle" font-size="10.5" fill="#2e5a24">✓</text>
+    <path d="M 173 129 Q 195 140 209 141" stroke="#4a7a3a" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+    <path d="M 211 155 Q 230 166 245 167" stroke="#4a7a3a" stroke-width="1.4" fill="none" marker-end="url(#arr)"/>
+    <text x="180" y="200" font-size="11" fill="#7a8899">转移：dpInc[i][v] ← 只看 v 下方的格子（u &lt; v，严格递增）</text>
+    <text x="180" y="218" font-size="11" fill="#7a8899">用「列前缀最小」O(1) 拿到 min u&lt;v，整表 O(n·M)</text>
+    <text x="46" y="196" font-size="11.5" fill="#7a8899">i →（位置向右）</text>
+  </g>
+
+  <g filter="url(#rough2)">
+    <rect x="400" y="100" width="240" height="128" rx="10" fill="#fff8e1" stroke="#d6a040" stroke-width="1.6"/>
+    <text x="520" y="124" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#8a6415">右坡对称：从 n−1 向左推</text>
+    <text x="520" y="148" text-anchor="middle" font-size="11.5" fill="#8a6415">dpDec[i][v] = |v−nums[i]|</text>
+    <text x="520" y="166" text-anchor="middle" font-size="11.5" fill="#8a6415">　　+ min(u &lt; v) dpDec[i+1][u]</text>
+    <text x="520" y="192" text-anchor="middle" font-size="11.5" fill="#8a6415">全量保存（拼接要按 p 查询）</text>
+    <text x="520" y="214" text-anchor="middle" font-size="11" fill="#7a8899">空间 n × (max+n) ≈ 8 MB</text>
+  </g>
+
+  <g filter="url(#rough2)">
+    <rect x="20" y="244" width="620" height="70" rx="10" fill="#e8f0fe" stroke="#446688" stroke-width="1.8"/>
+    <text x="330" y="270" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2b4a6e">拼接：ans = min over p, v of</text>
+    <text x="330" y="292" text-anchor="middle" font-size="13" fill="#2b4a6e">dpInc[p][v] + dpDec[p][v] − |v − nums[p]|</text>
+    <text x="330" y="308" text-anchor="middle" font-size="11" fill="#7a8899">峰顶代价被左右各算一次，减掉一份；p ∈ [1, n−2]，v ∈ [1, max(nums)+n]</text>
+  </g>
+
+  <g filter="url(#rough2)">
+    <rect x="20" y="326" width="620" height="80" rx="10" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.8"/>
+    <text x="330" y="350" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2e5a24">例：[9, 4, 9]，p = 1，v = 10</text>
+    <text x="330" y="372" text-anchor="middle" font-size="12" fill="#2e5a24">dpInc[1][10] = 6（终值 [9,10]）　dpDec[1][10] = 6（终值 [10,9]）</text>
+    <text x="330" y="392" text-anchor="middle" font-size="12" fill="#2e5a24">拼接 = 6 + 6 − 6 = 6 ✓（答案 [9, 10, 9]）</text>
+  </g>
+</svg>
