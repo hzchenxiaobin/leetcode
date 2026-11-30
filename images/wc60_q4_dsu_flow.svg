@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" font-family="'Comic Sans MS', 'Segoe UI', 'Kaiti SC', 楷体, cursive">
+  <defs>
+    <filter id="rough2">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="11"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.5"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#666"/>
+    </marker>
+    <marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#b85450"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#4a7a3a"/>
+    </marker>
+  </defs>
+
+  <rect width="560" height="430" fill="#fafafa"/>
+
+  <text x="280" y="28" text-anchor="middle" font-size="15" fill="#444" font-weight="bold" filter="url(#rough2)">算法流程：一次并查集预处理 + 逐位查根</text>
+  <text x="280" y="48" text-anchor="middle" font-size="10.5" fill="#888" filter="url(#rough2)">总代价 O((n + m)·L)，L 为单词长度上限；DSU 部分均摊近 O(1)</text>
+
+  <rect x="50" y="68" width="300" height="44" fill="#fff8e1" stroke="#d6a040" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="66" y="87" font-size="11" fill="#8a6a20" font-weight="bold" filter="url(#rough2)">① 词数相等？</text>
+  <text x="66" y="103" font-size="9.5" fill="#555" filter="url(#rough2)">len(sentence1) ≠ len(sentence2) 直接拒绝</text>
+  <path d="M 350 90 L 378 90" stroke="#b85450" stroke-width="1.5" fill="none" marker-end="url(#arrR)" filter="url(#rough2)"/>
+  <rect x="382" y="70" width="150" height="40" fill="#fce4ec" stroke="#b85450" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="457" y="88" text-anchor="middle" font-size="10" fill="#8a3a36" font-weight="bold" filter="url(#rough2)">return false</text>
+  <text x="457" y="103" text-anchor="middle" font-size="9" fill="#8a3a36" filter="url(#rough2)">词数不等</text>
+
+  <path d="M 200 112 L 200 136" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <rect x="50" y="140" width="300" height="60" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="66" y="159" font-size="11" fill="#3a5a30" font-weight="bold" filter="url(#rough2)">② 懒编号 + 初始化并查集</text>
+  <text x="66" y="177" font-size="9.5" fill="#555" filter="url(#rough2)">id(w)：哈希表把词映射为整数</text>
+  <text x="66" y="194" font-size="9.5" fill="#555" filter="url(#rough2)">parent[x] = x，size[x] = 1</text>
+
+  <path d="M 350 170 L 378 170" stroke="#999" stroke-width="1.2" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <rect x="382" y="146" width="160" height="52" fill="#ffffff" stroke="#999" stroke-width="1.2" rx="8" filter="url(#rough2)"/>
+  <text x="394" y="165" font-size="9.5" fill="#666" filter="url(#rough2)">相等 ⇒ 同 id ⇒ 同根</text>
+  <text x="394" y="181" font-size="9.5" fill="#666" filter="url(#rough2)">「自身相似」不用特判</text>
+  <text x="394" y="197" font-size="9.5" fill="#666" filter="url(#rough2)">「孤立词」也不用手判</text>
+
+  <path d="M 200 200 L 200 226" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <rect x="50" y="230" width="300" height="60" fill="#e8f0fe" stroke="#446688" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="66" y="249" font-size="11" fill="#3a4a66" font-weight="bold" filter="url(#rough2)">③ 逐对 union（一条 pair = 一条边）</text>
+  <text x="66" y="267" font-size="9.5" fill="#555" filter="url(#rough2)">对每个 [a, b]：parent[find(a)] = find(b)</text>
+  <text x="66" y="284" font-size="9.5" fill="#555" filter="url(#rough2)">按大小合并 + 路径压缩</text>
+
+  <path d="M 350 262 L 378 262" stroke="#999" stroke-width="1.2" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <rect x="382" y="232" width="160" height="64" fill="#ffffff" stroke="#999" stroke-width="1.2" rx="8" filter="url(#rough2)"/>
+  <text x="394" y="251" font-size="9.5" fill="#666" filter="url(#rough2)">单次 find 均摊 α(n)</text>
+  <text x="394" y="267" font-size="9.5" fill="#666" filter="url(#rough2)">DSU 元素 ≤ 2n + 2m ≤ 6000</text>
+  <text x="394" y="283" font-size="9.5" fill="#666" filter="url(#rough2)">重复对 / 自反对幂等</text>
+
+  <path d="M 200 290 L 200 314" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <rect x="50" y="316" width="300" height="68" fill="#e8f0fe" stroke="#446688" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="66" y="335" font-size="11" fill="#3a4a66" font-weight="bold" filter="url(#rough2)">④ 逐位检查 i = 0 … n−1</text>
+  <text x="66" y="353" font-size="9.5" fill="#555" filter="url(#rough2)">find(id(s1[i])) 与 find(id(s2[i])) 比较</text>
+  <text x="66" y="370" font-size="9.5" fill="#555" filter="url(#rough2)">同根 ⇒ 该位通过，继续下一位</text>
+  <text x="66" y="387" font-size="9.5" fill="#8a3a36" filter="url(#rough2)">不同根 ⇒ 立即 return false</text>
+
+  <path d="M 350 348 L 378 348" stroke="#4a7a3a" stroke-width="1.5" fill="none" marker-end="url(#arrG)" filter="url(#rough2)"/>
+  <rect x="382" y="324" width="160" height="48" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="462" y="343" text-anchor="middle" font-size="10" fill="#3a5a30" font-weight="bold" filter="url(#rough2)">全部同根</text>
+  <text x="462" y="360" text-anchor="middle" font-size="9.5" fill="#3a5a30" filter="url(#rough2)">⇒ return true</text>
+
+  <text x="280" y="416" text-anchor="middle" font-size="10.5" fill="#555" filter="url(#rough2)">连通性对所有位置共享 —— 预处理一次，n 个位置每次只付两次 find</text>
+</svg>
