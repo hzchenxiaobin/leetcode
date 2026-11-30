@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 570" font-family="'Comic Sans MS', 'Segoe UI', 'Kaiti SC', 楷体, cursive">
+  <defs>
+    <filter id="rough2">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.5"/>
+    </filter>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#666"/>
+    </marker>
+  </defs>
+
+  <rect width="620" height="570" fill="#fafafa"/>
+
+  <text x="310" y="26" text-anchor="middle" font-size="15" fill="#444" font-weight="bold">dfs(x, y, d) 流程：clean → 4 个方向逐个试 → 进得去就递归 + 复原</text>
+  <text x="310" y="46" text-anchor="middle" font-size="11" fill="#888">进入不变式：机器人位于 (x, y) 朝向 d；返回不变式：位置、朝向完全复原</text>
+
+  <rect x="160" y="58" width="300" height="32" fill="#e8f0fe" stroke="#446688" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="310" y="79" text-anchor="middle" font-size="11" fill="#3a4a66">visited ← (x, y)；robot.clean()</text>
+
+  <path d="M 310 90 L 310 102" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+
+  <rect x="160" y="104" width="300" height="32" fill="#fff8e1" stroke="#d6a040" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="310" y="125" text-anchor="middle" font-size="11" fill="#8a6a20">for i = 0…3：nd = (d+i) mod 4，np = (x,y) + dirs[nd]</text>
+
+  <path d="M 310 136 L 310 148" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+
+  <polygon points="310,150 420,182 310,214 200,182" fill="#fff8e1" stroke="#d6a040" stroke-width="1.6" filter="url(#rough2)"/>
+  <text x="310" y="178" text-anchor="middle" font-size="10.5" fill="#8a6a20">np 已在 visited？</text>
+  <text x="310" y="194" text-anchor="middle" font-size="9.6" fill="#8a6a20">（查自己记的逻辑坐标）</text>
+
+  <path d="M 200 182 L 132 182" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <text x="166" y="174" text-anchor="middle" font-size="10" fill="#888">是</text>
+  <rect x="10" y="158" width="120" height="50" fill="#fce4ec" stroke="#b85450" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="70" y="178" text-anchor="middle" font-size="9.6" fill="#8a3a36">已访问 → 不调 move()，</text>
+  <text x="70" y="193" text-anchor="middle" font-size="9.6" fill="#8a3a36">直接 turnRight() 转向，</text>
+  <text x="70" y="208" text-anchor="middle" font-size="9.6" fill="#8a3a36">试下一个方向</text>
+
+  <text x="324" y="216" font-size="10" fill="#888">否</text>
+  <path d="M 310 214 L 310 226" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+
+  <rect x="160" y="228" width="300" height="32" fill="#e8f0fe" stroke="#446688" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="310" y="249" text-anchor="middle" font-size="11" fill="#3a4a66">robot.move()：向前试探一步</text>
+
+  <path d="M 310 260 L 310 272" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+
+  <polygon points="310,274 420,306 310,338 200,306" fill="#fff8e1" stroke="#d6a040" stroke-width="1.6" filter="url(#rough2)"/>
+  <text x="310" y="302" text-anchor="middle" font-size="10.5" fill="#8a6a20">move 成功？（前方是空格）</text>
+  <text x="310" y="318" text-anchor="middle" font-size="9.6" fill="#8a6a20">失败 = 前方是墙 / 障碍</text>
+
+  <path d="M 200 306 L 132 306" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <text x="166" y="298" text-anchor="middle" font-size="10" fill="#888">否</text>
+  <rect x="10" y="282" width="120" height="50" fill="#fce4ec" stroke="#b85450" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="70" y="302" text-anchor="middle" font-size="9.6" fill="#8a3a36">撞墙 ✗ → 原地不动，</text>
+  <text x="70" y="317" text-anchor="middle" font-size="9.6" fill="#8a3a36">turnRight() 转向，</text>
+  <text x="70" y="332" text-anchor="middle" font-size="9.6" fill="#8a3a36">试下一个方向</text>
+
+  <text x="324" y="340" font-size="10" fill="#888">是</text>
+  <path d="M 310 338 L 310 350" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+
+  <rect x="150" y="352" width="320" height="32" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="310" y="373" text-anchor="middle" font-size="11" fill="#3a5a30">dfs(np, nd)：深入探索邻格（返回时已复原到 np、朝 nd）</text>
+
+  <path d="M 310 384 L 310 396" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+
+  <rect x="120" y="398" width="380" height="32" fill="#fff8e1" stroke="#d6a040" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="310" y="419" text-anchor="middle" font-size="11" fill="#8a6a20">复原四步：turnRight×2 → move() 退回本格 → turnRight×2</text>
+
+  <path d="M 310 430 L 310 442" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+
+  <rect x="160" y="444" width="300" height="32" fill="#e8f0fe" stroke="#446688" stroke-width="1.5" rx="8" filter="url(#rough2)"/>
+  <text x="310" y="465" text-anchor="middle" font-size="11" fill="#3a4a66">turnRight()：朝向 +1，试下一个方向</text>
+
+  <!-- 循环回边 -->
+  <path d="M 460 460 L 508 460 L 508 120 L 464 120" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <text x="528" y="290" font-size="10" fill="#888" transform="rotate(90 528 290)" text-anchor="middle">i++，进入下一轮方向</text>
+
+  <path d="M 310 476 L 310 488" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+
+  <rect x="110" y="490" width="400" height="40" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.8" rx="8" filter="url(#rough2)"/>
+  <text x="310" y="508" text-anchor="middle" font-size="11" fill="#3a5a30" font-weight="bold">4 个方向都试完 → 函数返回</text>
+  <text x="310" y="524" text-anchor="middle" font-size="10.2" fill="#3a5a30">机器人恰好回到 (x, y)、朝向恢复为 d（供上一层继续复原）</text>
+
+  <text x="310" y="548" text-anchor="middle" font-size="10.2" fill="#555">⚠ 短路顺序 !visited.count(np) &amp;&amp; robot.move()：先查表后动腿，查表命中绝不真的走过去</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" font-family="'Comic Sans MS', 'Segoe UI', 'Kaiti SC', 楷体, cursive">
+  <defs>
+    <filter id="rough2">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.5"/>
+    </filter>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#666"/>
+    </marker>
+    <marker id="arrg" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#4a7a3a"/>
+    </marker>
+    <marker id="arrr" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#b85450"/>
+    </marker>
+    <marker id="arro" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#d6a040"/>
+    </marker>
+  </defs>
+
+  <rect width="620" height="430" fill="#fafafa"/>
+
+  <text x="310" y="26" text-anchor="middle" font-size="15" fill="#444" font-weight="bold">两个核心设计：顺时针方向编码 + 「前进—探索—复原」物理回溯</text>
+
+  <!-- ================= 左半：方向编码 ================= -->
+  <text x="155" y="66" text-anchor="middle" font-size="12.5" fill="#444" font-weight="bold">① 方向按 turnRight 顺时针编码</text>
+
+  <!-- 环绕的顺时针箭头环 -->
+  <path d="M 180 104 Q 246 112 246 178" stroke="#d6a040" stroke-width="1.6" fill="none" marker-end="url(#arro)" filter="url(#rough2)"/>
+  <path d="M 246 234 Q 246 300 180 308" stroke="#d6a040" stroke-width="1.6" fill="none" marker-end="url(#arro)" filter="url(#rough2)"/>
+  <path d="M 130 308 Q 62 300 62 234" stroke="#d6a040" stroke-width="1.6" fill="none" marker-end="url(#arro)" filter="url(#rough2)"/>
+  <path d="M 62 178 Q 62 112 130 104" stroke="#d6a040" stroke-width="1.6" fill="none" marker-end="url(#arro)" filter="url(#rough2)"/>
+
+  <!-- 中心格子 + 机器人 -->
+  <rect x="128" y="180" width="52" height="52" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.8" rx="4" filter="url(#rough2)"/>
+  <polygon points="146,216 162,216 154,200" fill="#b85450" filter="url(#rough2)"/>
+
+  <!-- 四方向箭头与标签 -->
+  <path d="M 154 178 L 154 132" stroke="#666" stroke-width="1.6" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <text x="154" y="120" text-anchor="middle" font-size="11" fill="#3a4a66" font-weight="bold">0 北 (−1,0)</text>
+
+  <path d="M 182 206 L 228 206" stroke="#666" stroke-width="1.6" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <text x="236" y="210" text-anchor="middle" font-size="11" fill="#3a4a66" font-weight="bold">1 东</text>
+  <text x="236" y="224" text-anchor="middle" font-size="9.5" fill="#888">(0,1)</text>
+
+  <path d="M 154 234 L 154 280" stroke="#666" stroke-width="1.6" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <text x="154" y="296" text-anchor="middle" font-size="11" fill="#3a4a66" font-weight="bold">2 南</text>
+  <text x="154" y="310" text-anchor="middle" font-size="9.5" fill="#888">(1,0)</text>
+
+  <path d="M 126 206 L 80 206" stroke="#666" stroke-width="1.6" fill="none" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <text x="72" y="210" text-anchor="middle" font-size="11" fill="#3a4a66" font-weight="bold">3 西</text>
+  <text x="72" y="224" text-anchor="middle" font-size="9.5" fill="#888">(0,−1)</text>
+
+  <text x="155" y="336" text-anchor="middle" font-size="10.2" fill="#8a6a20">turnRight() ⇒ d = (d+1) mod 4；转 4 次 = 朝向复原</text>
+  <text x="155" y="354" text-anchor="middle" font-size="10.2" fill="#555">逻辑坐标：起点定为 (0,0)，np = (x,y) + dirs[nd]</text>
+  <text x="155" y="372" text-anchor="middle" font-size="10.2" fill="#555">「试下一个方向」= 恰好一次 turnRight()，零开销对齐</text>
+
+  <!-- ================= 右半：回溯复原 ================= -->
+  <text x="460" y="66" text-anchor="middle" font-size="12.5" fill="#444" font-weight="bold">② 前进 → 递归探索 → 物理复原</text>
+
+  <!-- B 的探索虚线框 -->
+  <rect x="432" y="98" width="74" height="86" fill="none" stroke="#4a7a3a" stroke-width="1.2" stroke-dasharray="4 3" rx="8" filter="url(#rough2)"/>
+  <text x="469" y="92" text-anchor="middle" font-size="9.8" fill="#4a7a3a">② dfs(B) 子树</text>
+
+  <!-- A、B 两个格子 -->
+  <rect x="340" y="118" width="56" height="56" fill="#e8f0fe" stroke="#446688" stroke-width="1.8" rx="4" filter="url(#rough2)"/>
+  <rect x="441" y="118" width="56" height="56" fill="#e6f4ea" stroke="#4a7a3a" stroke-width="1.8" rx="4" filter="url(#rough2)"/>
+  <text x="368" y="196" text-anchor="middle" font-size="10.5" fill="#3a4a66">A（当前格）</text>
+  <text x="469" y="196" text-anchor="middle" font-size="10.5" fill="#3a5a30">B（邻格）</text>
+
+  <!-- 机器人：A 朝东，B 朝东 -->
+  <polygon points="358,140 358,156 374,148" fill="#b85450" filter="url(#rough2)"/>
+  <polygon points="459,140 459,156 475,148" fill="#b85450" filter="url(#rough2)"/>
+
+  <!-- 前进箭头 -->
+  <path d="M 398 148 L 434 148" stroke="#4a7a3a" stroke-width="2" fill="none" marker-end="url(#arrg)" filter="url(#rough2)"/>
+  <text x="416" y="112" text-anchor="middle" font-size="10" fill="#3a5a30" font-weight="bold">① move()</text>
+
+  <!-- 退回箭头（掉头后） -->
+  <path d="M 449 182 L 387 182" stroke="#b85450" stroke-width="1.8" fill="none" stroke-dasharray="5 3" marker-end="url(#arrr)" filter="url(#rough2)"/>
+  <text x="418" y="204" text-anchor="middle" font-size="10" fill="#8a3a36" font-weight="bold">③ turnRight×2 掉头 + move 退回</text>
+
+  <!-- B 内掉头小弧 -->
+  <path d="M 492 118 A 22 22 0 0 1 492 162" stroke="#8a6a20" stroke-width="1.4" fill="none" marker-end="url(#arro)" filter="url(#rough2)"/>
+
+  <!-- 步骤说明 -->
+  <g font-size="10.4" fill="#555">
+    <text x="330" y="234">① move()：前方是空格 ⇒ 前进到 B，逻辑坐标 += dirs[nd]，朝向不变</text>
+    <text x="330" y="256">② dfs(B, nd)：在 B 里把它的 4 个方向再各试一遍（整棵子树扫完）</text>
+    <text x="330" y="278">③ turnRight()×2 掉头背对来路，move() 退回 A——来路必是空格，必成功</text>
+    <text x="330" y="300">④ turnRight()×2 恢复朝向（进入 B 时的方向），循环末尾再 turnRight()</text>
+    <text x="330" y="322">    试下一个方向——每个方向恰好一次右转，不多不漏</text>
+  </g>
+
+  <rect x="20" y="346" width="580" height="60" fill="#fff8e1" stroke="#d6a040" stroke-width="1.4" rx="10" filter="url(#rough2)"/>
+  <text x="310" y="370" text-anchor="middle" font-size="11" fill="#8a6a20" font-weight="bold">不变式：dfs(x, y, d) 返回时，机器人恰好回到 (x, y)、朝向仍是 d</text>
+  <text x="310" y="390" text-anchor="middle" font-size="10.5" fill="#555">位置与朝向「双重复原」，是纯逻辑递归栈能安全映射到物理机器人的桥梁</text>
+</svg>
